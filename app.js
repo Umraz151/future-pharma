@@ -386,7 +386,8 @@ async function askGemini(question, key) {
   }
 
   /* model names change over time, so try a few and then ask Google what exists */
-  const preferred = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+  const preferred = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.8-flash'];
+  const retryable = [404, 429, 500, 502, 503, 504];
   let lastError = null;
 
   for (const model of preferred) {
@@ -395,7 +396,7 @@ async function askGemini(question, key) {
       if (text) return text;
     } catch (err) {
       lastError = err;
-      if (err.status === 404) continue;
+      if (retryable.indexOf(err.status) !== -1) continue;
       throw err;
     }
   }
@@ -404,8 +405,10 @@ async function askGemini(question, key) {
   const list = await listResponse.json().catch(function () { return null; });
   const models = ((list && list.models) || [])
     .filter(function (m) {
+      const name = String(m.name || '');
       return (m.supportedGenerationMethods || []).indexOf('generateContent') !== -1 &&
-        String(m.name || '').indexOf('gemini') !== -1;
+        name.indexOf('gemini') !== -1 && name.indexOf('flash') !== -1 &&
+        name.indexOf('image') === -1 && name.indexOf('tts') === -1;
     })
     .map(function (m) { return String(m.name).replace('models/', ''); });
 
@@ -415,7 +418,7 @@ async function askGemini(question, key) {
       if (text) return text;
     } catch (err) {
       lastError = err;
-      if (err.status === 404) continue;
+      if (retryable.indexOf(err.status) !== -1) continue;
       throw err;
     }
   }
