@@ -356,45 +356,71 @@ function getBuddyKey() {
 })();
 
 async function askGemini(question, key) {
-  const models = ['gemini-2.0-flash', 'gemini-1.5-flash'];
-  let lastError = null;
+  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
-  for (const model of models) {
-    const response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key),
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text: 'You are Buddy, a friendly study companion for pharmacy students. Answer in plain language, keep it short, and when a medicine, dose or symptom is involved add one short line that this is general information and not medical advice.'
-            }]
-          },
-          contents: [{ role: 'user', parts: [{ text: question }] }],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 500 }
-        })
-      }
-    );
+  async function callModel(model) {
+    const response = await fetch(endpoint + model + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{
+            text: 'You are Buddy, a friendly study companion for pharmacy students. Answer in plain language, keep it short, and when a medicine, dose or symptom is involved add one short line that this general information is not medical advice.'
+          }]
+        },
+        contents: [{ role: 'user', parts: [{ text: question }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 500 }
+      })
+    });
 
     const data = await response.json().catch(function () { return null; });
 
     if (!response.ok) {
-      lastError = new Error((data && data.error && data.error.message) || 'Request failed');
-      if (response.status === 404) continue;
-      throw lastError;
+      const err = new Error((data && data.error && data.error.message) || 'Request failed');
+      err.status = response.status;
+      throw err;
     }
 
-    const text = data &&
-      data.candidates && data.candidates[0] &&
-      data.candidates[0].content && data.candidates[0].content.parts &&
-      data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('').trim();
-
-    if (text) return text;
-    throw new Error('Empty reply');
+    return (data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+      data.candidates[0].content.parts || []).map(function (p) { return p.text || ''; }).join('').trim();
   }
 
-  throw lastError || new Error('Request failed');
+  /* model names change over time, so try a few and then ask Google what exists */
+  const preferred = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+  let lastError = null;
+
+  for (const model of preferred) {
+    try {
+      const text = await callModel(model);
+      if (text) return text;
+    } catch (err) {
+      lastError = err;
+      if (err.status === 404) continue;
+      throw err;
+    }
+  }
+
+  const listResponse = await fetch(endpoint + '?key=' + encodeURIComponent(key));
+  const list = await listResponse.json().catch(function () { return null; });
+  const models = ((list && list.models) || [])
+    .filter(function (m) {
+      return (m.supportedGenerationMethods || []).indexOf('generateContent') !== -1 &&
+        String(m.name || '').indexOf('gemini') !== -1;
+    })
+    .map(function (m) { return String(m.name).replace('models/', ''); });
+
+  for (const model of models.slice(0, 4)) {
+    try {
+      const text = await callModel(model);
+      if (text) return text;
+    } catch (err) {
+      lastError = err;
+      if (err.status === 404) continue;
+      throw err;
+    }
+  }
+
+  throw lastError || new Error('No model answered');
 }
 
 async function sendBuddyMessage() {
@@ -441,8 +467,17 @@ async function sendBuddyMessage() {
 
     loadingMessage.textContent = 'Buddy: ' + reply;
   } catch (error) {
-    loadingMessage.textContent =
-      'Buddy: I couldn\'t connect right now. Please check that the backend is running.';
+    const usedOwnKey = !!getBuddyKey();
+    if (usedOwnKey && (error.status === 400 || error.status === 401 || error.status === 403)) {
+      loadingMessage.textContent =
+        'Buddy: Google rejected that API key. Open the gear in this chat and paste a current key from aistudio.google.com/apikey.';
+    } else if (usedOwnKey) {
+      loadingMessage.textContent =
+        'Buddy: could not reach Google just now. Check your internet connection and try again.';
+    } else {
+      loadingMessage.textContent =
+        'Buddy: I couldn\'t connect right now. Please check that the backend is running.';
+    }
     console.error('Buddy connection error:', error);
   } finally {
     input.disabled = false;
