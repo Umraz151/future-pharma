@@ -1,5 +1,5 @@
 /* Future Pharma service worker: caches the app so it opens offline once installed. */
-const CACHE = 'future-pharma-v3';
+const CACHE = 'future-pharma-v4';
 const SHELL = [
   './',
   'index.html',
@@ -14,7 +14,10 @@ const SHELL = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(SHELL);
+      /* cache: 'reload' so an update never pre-caches a stale copy */
+      return cache.addAll(SHELL.map(function (url) {
+        return new Request(url, { cache: 'reload' });
+      }));
     }).then(function () {
       return self.skipWaiting();
     })
