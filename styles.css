@@ -1,0 +1,593 @@
+/* Future Pharma — rebuilt to match the original site's look.
+   Teal #087f8c, navy #102a43, Arial, white cards. */
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f5f9fc;
+  color:#102a43;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- header ---------- */
+header{
+  background:#fff;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{font-size:24px;font-weight:bold;color:#087f8c}
+nav{display:flex;align-items:center}
+nav a{
+  text-decoration:none;
+  color:#102a43;
+  margin-left:20px;
+  font-size:14px;
+  padding-bottom:4px;
+  border-bottom:3px solid transparent;
+}
+nav a:hover{color:#087f8c}
+nav a.active{color:#087f8c;border-bottom-color:#087f8c}
+
+/* phone menu (new: the original had no menu on phones at all) */
+.menu-btn{
+  display:none;
+  width:44px;height:44px;
+  background:#fff;border:0;border-radius:10px;
+  cursor:pointer;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;
+}
+.menu-btn span{display:block;width:22px;height:2px;background:#102a43;border-radius:2px;transition:.18s}
+body.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .menu-btn span:nth-child(2){opacity:0}
+body.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-scrim{position:fixed;inset:0;background:rgba(16,42,67,.45);z-index:98}
+
+@media (max-width:800px){
+  .menu-btn{display:flex}
+  nav{
+    display:none;
+    position:fixed;
+    top:0;right:0;bottom:0;
+    width:min(76vw,300px);
+    background:#fff;
+    padding:78px 16px 20px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    box-shadow:-10px 0 30px rgba(0,0,0,.18);
+    z-index:99;
+    overflow-y:auto;
+  }
+  body.menu-open nav{display:flex}
+  nav a{
+    margin:0;
+    font-size:17px;
+    padding:14px 12px;
+    border-bottom:0;
+    border-radius:10px;
+  }
+  nav a.active{background:#e7f4f6}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:80px 20px;
+  text-align:center;
+}
+.hero h1{font-size:42px;font-weight:bold;margin-bottom:15px}
+.hero h1 span{color:#087f8c}
+.hero p{font-size:18px;color:#52606d;margin-bottom:30px}
+
+.search-box{
+  display:flex;
+  gap:10px;
+  max-width:650px;
+  margin:0 auto;
+  background:#fff;
+  padding:8px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+.search-box input{
+  flex:1;
+  border:0;
+  outline:0;
+  padding:15px;
+  font-size:16px;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#102a43;
+  background:#fff;
+  min-width:0;
+}
+.search-box button{
+  background:#087f8c;
+  color:#fff;
+  border:0;
+  border-radius:8px;
+  padding:0 22px;
+  font-size:14px;
+  font-family:Arial, Helvetica, sans-serif;
+  cursor:pointer;
+}
+.search-box button:hover{background:#0a6472}
+
+.buttons{margin-top:25px}
+.buttons a{
+  display:inline-block;
+  margin:5px;
+  padding:13px 22px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+}
+.buttons .primary{background:#087f8c;color:#fff}
+.buttons .primary:hover{background:#0a6472}
+.buttons .secondary{background:#fff;color:#087f8c;border:1px solid #087f8c}
+
+/* ---------- sections ---------- */
+section#explore, section#buddy-section{padding:60px 6%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;font-weight:bold;margin-bottom:10px}
+.section-title p{font-size:16px;color:#627d98}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  max-width:1140px;
+  margin:0 auto;
+}
+.card{
+  display:block;
+  background:#fff;
+  border-radius:15px;
+  padding:30px 20px;
+  text-align:center;
+  text-decoration:none;
+  color:#102a43;
+  box-shadow:0 5px 20px rgba(0,0,0,.06);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
+.card .emoji{font-size:38px;margin-bottom:12px}
+.card h3{font-size:18.72px;font-weight:bold;margin-bottom:10px}
+.card p{font-size:14px;color:#627d98;line-height:1.5}
+
+/* ---------- buddy band ---------- */
+#buddy-section{padding-top:0}
+.buddy{
+  background:#102a43;
+  color:#fff;
+  border-radius:20px;
+  padding:50px 25px;
+  text-align:center;
+  max-width:1140px;
+  margin:0 auto;
+}
+.buddy h2{font-size:32px;font-weight:bold;margin-bottom:15px}
+.buddy p{font-size:16px;color:#d9e2ec;margin-bottom:25px}
+.buddy a{
+  display:inline-block;
+  margin:5px;
+  padding:13px 22px;
+  border-radius:8px;
+  background:#087f8c;
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+}
+.buddy a:hover{background:#0a6472}
+
+/* ---------- research ---------- */
+.fp-research{padding:35px 6%}
+.fp-research .section-title{margin-bottom:25px}
+
+.fp-research-intro,
+.fp-research-library,
+.fp-submit-research{
+  background:#fff;
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  margin:25px 0;
+  max-width:1140px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.fp-research-intro h3,
+.fp-research-library h3,
+.fp-submit-research h3{font-size:18.72px;font-weight:bold;margin-bottom:8px}
+.fp-research-intro p,
+.fp-research-library p,
+.fp-submit-research > p{font-size:15px;color:#52606d}
+
+.fp-research-tools{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  max-width:1140px;
+  margin:0 auto;
+}
+.fp-research-tools input{
+  width:100%;
+  border:1px solid #ccc;
+  border-radius:7px;
+  padding:12px;
+  font-size:16px;
+  font-family:Arial, Helvetica, sans-serif;
+  margin:8px 0 16px;
+}
+.fp-research-tools button{
+  background:#087ff5;
+  color:#fff;
+  border:0;
+  border-radius:7px;
+  padding:11px 17px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.fp-research-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  max-width:1140px;
+  margin:0 auto;
+}
+.fp-research-grid .card{padding:20px}
+.fp-btn{
+  display:inline-block;
+  margin-top:14px;
+  background:#087ff5;
+  color:#fff;
+  text-decoration:none;
+  border-radius:7px;
+  padding:11px 17px;
+  font-size:14px;
+}
+.fp-btn:hover{background:#0b6fd6}
+
+#researchResults{font-size:15px;color:#52606d;margin-top:10px}
+.fp-paper{
+  border:1px solid #e3eaf2;
+  border-radius:10px;
+  padding:14px;
+  margin-top:12px;
+}
+.fp-paper h4{font-size:16px;margin-bottom:6px}
+.fp-paper p{font-size:14px;color:#52606d;margin:3px 0}
+.fp-paper a{color:#087f8c}
+
+#researchForm{display:flex;flex-direction:column}
+#researchForm label{font-size:15px;margin-top:12px;margin-bottom:4px;color:#102a43}
+.fp-submit-research input,
+.fp-submit-research select,
+.fp-submit-research textarea{
+  width:100%;
+  border:1px solid #ccc;
+  border-radius:7px;
+  padding:12px;
+  font-size:16px;
+  font-family:Arial, Helvetica, sans-serif;
+  margin:8px 0 16px;
+  background:#fff;
+  color:#102a43;
+}
+#researchForm label + input,
+#researchForm label + select,
+#researchForm label + textarea{margin-top:0}
+.fp-submit-research button[type=submit]{
+  align-self:flex-start;
+  background:#087ff5;
+  color:#fff;
+  border:0;
+  border-radius:7px;
+  padding:11px 17px;
+  font-size:14px;
+  font-weight:bold;
+  margin:12px 0 5px;
+  cursor:pointer;
+}
+#researchMessage{font-size:14px;color:#087f8c;margin-top:10px;min-height:18px}
+.fp-disclaimer{font-size:13px;color:#627d98;margin-top:14px}
+
+/* ---------- medicines ---------- */
+.medicine-section{
+  background:#f5fbff;
+  padding:50px 20px;
+  text-align:center;
+}
+.medicine-search{margin-bottom:18px}
+.medicine-search input{
+  width:100%;
+  max-width:600px;
+  border:2px solid #007bff;
+  border-radius:30px;
+  padding:14px 18px;
+  font-size:16px;
+  font-family:Arial, Helvetica, sans-serif;
+  outline:0;
+}
+.medicine-filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:28px;
+}
+.medicine-filters button{
+  background:#fff;
+  border:1px solid #dbe4ee;
+  border-radius:30px;
+  padding:9px 18px;
+  font-size:14px;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#102a43;
+  cursor:pointer;
+}
+.medicine-filters button:hover{background:#eaf6ff;border-color:#007bff}
+.medicine-section h2{font-size:30px;font-weight:bold;margin-bottom:6px}
+.section-subtitle{font-size:16px;color:#627d98;margin-bottom:28px}
+
+.medicine-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:20px;
+  max-width:1000px;
+  margin:0 auto;
+  text-align:center;
+}
+.medicine-card{
+  background:#fff;
+  border:2px solid #e1e8f0;
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.medicine-emoji{font-size:44px}
+.medicine-card h3{font-size:20px;font-weight:bold;margin:15px 0 8px}
+.medicine-card p{font-size:14px;color:#627d98;min-height:42px}
+.medicine-card h4{font-size:24px;font-weight:bold;margin:15px 0}
+.medicine-card button{
+  width:100%;
+  background:#007bff;
+  color:#fff;
+  border:0;
+  border-radius:15px;
+  padding:14px;
+  font-size:16px;
+  font-weight:bold;
+  font-family:Arial, Helvetica, sans-serif;
+  cursor:pointer;
+}
+.medicine-card button:hover{background:#0069d9}
+
+.cart-box{margin-top:35px}
+.cart-box h3{font-size:18.72px;font-weight:bold;margin-bottom:10px}
+#cart-items{font-size:15px;color:#102a43}
+.cart-box h4{font-size:18px;margin-top:14px}
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+  padding:10px;
+  border-bottom:1px solid #e1e8f0;
+  font-size:15px;
+}
+.cart-item button{
+  width:32px;height:32px;
+  border:1px solid #dbe4ee;
+  background:#fff;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+}
+.cart-item .rm{width:auto;padding:0 10px}
+
+.checkout-box{
+  background:#fff;
+  max-width:700px;
+  margin:25px auto 0;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 18px rgba(0,0,0,.08);
+  text-align:center;
+}
+.checkout-box h3{font-size:18.72px;font-weight:bold;margin-bottom:12px}
+.checkout-box input,
+.checkout-box textarea{
+  width:100%;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:13px;
+  font-size:15px;
+  font-family:Arial, Helvetica, sans-serif;
+  margin:8px 0;
+  outline:0;
+}
+.checkout-box textarea{min-height:90px;resize:vertical}
+.checkout-box button{
+  background:#007bff;
+  color:#fff;
+  border:0;
+  border-radius:25px;
+  padding:13px 25px;
+  font-size:16px;
+  font-family:Arial, Helvetica, sans-serif;
+  margin-top:15px;
+  cursor:pointer;
+}
+.checkout-box button:hover{background:#0069d9}
+
+/* ---------- footer ---------- */
+footer{
+  background:#0b1f33;
+  color:#fff;
+  padding:40px 6%;
+  text-align:center;
+}
+footer h2{font-size:24px;font-weight:bold}
+footer p{font-size:16px;color:#bcccdc;margin-top:10px}
+
+/* ---------- buddy chat ---------- */
+#buddy-button{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#087ff5;
+  color:#fff;
+  font-size:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+  z-index:150;
+  user-select:none;
+}
+#buddy-chat{
+  display:none;
+  position:fixed;
+  right:24px;
+  bottom:105px;
+  width:350px;
+  max-width:calc(100vw - 32px);
+  max-height:min(70vh, 520px);
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  overflow:hidden;
+  z-index:151;
+  flex-direction:column;
+}
+#buddy-chat.open{display:flex}
+.buddy-header{
+  background:#087ff5;
+  color:#fff;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:18px;
+}
+.buddy-header-btns{display:flex;align-items:center;gap:6px}
+.buddy-header button{
+  background:transparent;
+  border:0;
+  color:#fff;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  padding:4px 6px;
+}
+#buddy-key-panel{
+  padding:14px;
+  background:#f5f8fc;
+  border-bottom:1px solid #e3eaf2;
+  font-size:13px;
+  color:#52606d;
+}
+#buddy-key-panel p{margin-bottom:8px}
+#buddy-key-panel input{
+  width:100%;
+  border:1px solid #ccc;
+  border-radius:8px;
+  padding:9px 10px;
+  font-size:14px;
+  margin-bottom:8px;
+}
+.key-row{display:flex;gap:8px}
+.key-row button{
+  background:#087ff5;
+  color:#fff;
+  border:0;
+  border-radius:7px;
+  padding:7px 12px;
+  font-size:13px;
+  cursor:pointer;
+}
+.key-row button:last-child{background:#e6ebf2;color:#41596b}
+.key-msg{color:#087f8c;min-height:16px}
+#buddy-messages{
+  padding:15px;
+  background:#f5f8fc;
+  overflow-y:auto;
+  flex:1;
+  min-height:200px;
+}
+.buddy-message{
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:12px;
+  font-size:15px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.buddy-input{
+  display:flex;
+  padding:12px;
+  border-top:1px solid #e3eaf2;
+  background:#fff;
+}
+.buddy-input input{
+  flex:1;
+  min-width:0;
+  border:1px solid #ccc;
+  border-radius:10px;
+  padding:12px;
+  font-size:14px;
+  font-family:Arial, Helvetica, sans-serif;
+  outline:0;
+}
+.buddy-input button{
+  margin-left:8px;
+  background:#087ff5;
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:10px 15px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* ---------- responsive (same breakpoints as the original) ---------- */
+@media (max-width:800px){
+  .hero h1{font-size:32px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .fp-research-grid{grid-template-columns:repeat(2,1fr)}
+  header{padding:14px 5%}
+}
+@media (max-width:500px){
+  .cards{grid-template-columns:1fr}
+  .fp-research-grid{grid-template-columns:1fr}
+  .search-box{flex-direction:column;gap:8px}
+  .search-box button{padding:13px}
+  .hero{padding:48px 18px}
+  .hero h1{font-size:28px}
+  .hero p{font-size:16px}
+  section#explore, section#buddy-section{padding:40px 5%}
+  .fp-research{padding:25px 5%}
+  .buddy{padding:36px 20px}
+  .buddy h2{font-size:26px}
+  .medicine-section{padding:36px 16px}
+  .section-title h2{font-size:24px}
+  .medicine-section h2{font-size:24px}
+  #buddy-chat{right:8px;left:8px;width:auto;bottom:100px;max-height:72vh}
+  #buddy-button{right:16px;bottom:16px;width:60px;height:60px;font-size:28px}
+  .checkout-box{padding:18px}
+}

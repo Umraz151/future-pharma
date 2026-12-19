@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future Pharma | Pharmacy, Knowledge &amp; Research</title>
+<meta name="description" content="Your trusted place for medicines, drug information and pharmacy research.">
+<meta name="theme-color" content="#087f8c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Future Pharma">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">💊 Future Pharma</div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#medicines">Medicines</a>
+    <a href="#explore">Drug Database</a>
+    <a href="#research">Research</a>
+    <a href="#buddy-section">Buddy</a>
+  </nav>
+</header>
+<div class="nav-scrim" id="navScrim" hidden></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Your Pharmacy. <span>Your Knowledge.</span></h1>
+  <p>Your trusted place for medicines, drug information and pharmacy research.</p>
+
+  <div class="search-box">
+    <input type="text" id="homeSearch" placeholder="Search medicines, drugs or research...">
+    <button type="button" id="homeSearchBtn">Search</button>
+  </div>
+
+  <div class="buttons">
+    <a class="primary" href="#medicines">Explore Medicines</a>
+    <a class="secondary" href="#research">Explore Research</a>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore">
+  <div class="section-title">
+    <h2>Explore Future Pharma</h2>
+    <p>Everything you need in one place.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">💊</div>
+      <h3>Medicines</h3>
+      <p>Explore medicines and pharmacy products.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Drug Database</h3>
+      <p>Learn about drugs, uses, mechanisms and more.</p>
+    </div>
+
+    <a class="card" href="#research">
+      <div class="emoji">🔬</div>
+      <h3>Research Hub</h3>
+      <p>Discover and share pharmacy research work.</p>
+    </a>
+
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>Buddy</h3>
+      <p>Your future pharmacy study companion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUDDY BAND -->
+<section id="buddy-section">
+  <div class="buddy">
+    <h2>🤖 Meet Buddy</h2>
+    <p>Your pharmacy study companion. Ask questions, understand drugs and explore pharmacy topics.</p>
+    <a href="#" class="buddy-open" id="buddyOpen">Chat with Buddy</a>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="fp-research" id="research">
+  <div class="section-title">
+    <h2>🔬 Future Pharma Research Hub</h2>
+    <p>Discover. Share. Learn. Advance Pharmacy.</p>
+  </div>
+
+  <div class="fp-research-intro">
+    <h3>Welcome to the Research Community</h3>
+    <p>Explore pharmacy research, discover student projects and share your scientific work with the community.</p>
+  </div>
+
+  <div class="fp-research-tools">
+    <input type="text" id="researchSearch" placeholder="Search by paper, drug, author or subject...">
+    <button type="button" id="researchSearchBtn">Search</button>
+  </div>
+
+  <div class="fp-research-grid">
+    <div class="card">
+      <div class="emoji">📄</div>
+      <h3>Research Papers</h3>
+      <p>Explore research submitted by pharmacy students.</p>
+      <a class="fp-btn" href="#research-library">Explore Papers</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎓</div>
+      <h3>Student Projects</h3>
+      <p>Discover pharmacy project ideas and student work.</p>
+      <a class="fp-btn" href="#research-library">View Projects</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧪</div>
+      <h3>Drug Research</h3>
+      <p>Explore research related to medicines and drugs.</p>
+      <a class="fp-btn" href="#research-library">Explore Research</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📤</div>
+      <h3>Publish Research</h3>
+      <p>Submit your research for review by the platform.</p>
+      <a class="fp-btn" href="#submit-research">Submit Paper</a>
+    </div>
+  </div>
+
+  <div class="fp-research-library" id="research-library">
+    <h3>📚 Research Library</h3>
+    <p>Explore available research submissions.</p>
+    <div id="researchResults"></div>
+  </div>
+
+  <div class="fp-submit-research" id="submit-research">
+    <h3>📤 Submit Your Research</h3>
+    <p>Provide your research details for review.</p>
+
+    <form id="researchForm">
+      <label>Research Paper Title</label>
+      <input type="text" id="paperTitle" placeholder="Enter your research title" required>
+
+      <label>Student / Author Name</label>
+      <input type="text" id="paperAuthor" placeholder="Enter author name" required>
+
+      <label>College / Institution</label>
+      <input type="text" id="paperCollege" placeholder="Enter college name">
+
+      <label>Research Subject</label>
+      <select id="paperSubject">
+        <option value="">Select subject</option>
+        <option>Pharmacology</option>
+        <option>Pharmaceutics</option>
+        <option>Pharmaceutical Chemistry</option>
+        <option>Pharmacognosy</option>
+        <option>Clinical Pharmacy</option>
+        <option>Other</option>
+      </select>
+
+      <label>Related Drug (if applicable)</label>
+      <input type="text" id="paperDrug" placeholder="Example: Paracetamol">
+
+      <label>Research Abstract</label>
+      <textarea id="paperAbstract" rows="5" placeholder="Write a short summary of your research..." required></textarea>
+
+      <label>Research Paper Link (optional)</label>
+      <input type="url" id="paperLink" placeholder="Paste a link to your paper">
+
+      <button type="submit">Submit for Review</button>
+      <p id="researchMessage" role="status"></p>
+    </form>
+
+    <p class="fp-disclaimer">Submissions are demonstrations stored in this browser. They are not automatically published or scientifically verified.</p>
+  </div>
+</section>
+
+<!-- MEDICINES -->
+<section class="medicine-section" id="medicines">
+  <div class="medicine-search">
+    <input type="text" id="medicineSearch" placeholder="🔍 Search medicines..." onkeyup="searchMedicines()">
+  </div>
+
+  <div class="medicine-filters">
+    <button type="button" onclick="filterMedicine('all')">All</button>
+    <button type="button" onclick="filterMedicine('tablet')">💊 Tablets</button>
+    <button type="button" onclick="filterMedicine('vitamin')">🍊 Vitamins</button>
+    <button type="button" onclick="filterMedicine('oral')">🥤 Oral Care</button>
+  </div>
+
+  <h2>💊 Our Medicines</h2>
+  <p class="section-subtitle">Quality healthcare products at affordable prices</p>
+
+  <div class="medicine-container">
+    <div class="medicine-card" data-category="tablet">
+      <div class="medicine-emoji">💊</div>
+      <h3>Paracetamol 500mg</h3>
+      <p>For fever and mild to moderate pain.</p>
+      <h4>₹25</h4>
+      <button type="button" onclick="addToCart('Paracetamol 500mg', 25)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="medicine-card" data-category="tablet">
+      <div class="medicine-emoji">💊</div>
+      <h3>Cetirizine 10mg</h3>
+      <p>Used for allergy and related symptoms.</p>
+      <h4>₹30</h4>
+      <button type="button" onclick="addToCart('Cetirizine 10mg', 30)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="medicine-card" data-category="vitamin">
+      <div class="medicine-emoji">🍊</div>
+      <h3>Vitamin C Tablets</h3>
+      <p>Vitamin C supplement for daily nutrition.</p>
+      <h4>₹60</h4>
+      <button type="button" onclick="addToCart('Vitamin C Tablets', 60)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="medicine-card" data-category="oral">
+      <div class="medicine-emoji">🥤</div>
+      <h3>ORS Powder</h3>
+      <p>Helps replace fluids and electrolytes.</p>
+      <h4>₹20</h4>
+      <button type="button" onclick="addToCart('ORS Powder', 20)">🛒 Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart-box">
+    <h3>🛒 Your Cart</h3>
+    <div id="cart-items">Your cart is empty.</div>
+    <h4>Total: ₹<span id="cart-total">0</span></h4>
+  </div>
+
+  <div class="checkout-box">
+    <h3>🛍️ Checkout</h3>
+    <input type="text" id="customer-name" placeholder="Your Name">
+    <input type="tel" id="customer-phone" placeholder="Phone Number">
+    <textarea id="customer-address" placeholder="Delivery Address"></textarea>
+    <button type="button" onclick="placeOrder()">✅ Place Order</button>
+  </div>
+</section>
+
+<footer>
+  <h2>💊 Future Pharma</h2>
+  <p>Pharmacy • Knowledge • Research</p>
+  <p>© 2026 Future Pharma. All rights reserved.</p>
+</footer>
+
+<!-- BUDDY -->
+<div id="buddy-button" onclick="toggleBuddy()">🤖</div>
+
+<div id="buddy-chat">
+  <div class="buddy-header">
+    <span>🤖 Buddy</span>
+    <span class="buddy-header-btns">
+      <button type="button" id="buddyKeyBtn" aria-label="Buddy settings" title="Buddy settings">⚙</button>
+      <button type="button" id="buddyClose" aria-label="Close chat">×</button>
+    </span>
+  </div>
+  <div id="buddy-key-panel" hidden>
+    <p>Paste your own free Google AI Studio key. It is saved only in this browser.</p>
+    <input type="password" id="buddyKeyInput" placeholder="AIza..." autocomplete="off">
+    <div class="key-row">
+      <button type="button" id="buddyKeySave">Save</button>
+      <button type="button" id="buddyKeyClear">Remove</button>
+    </div>
+    <p class="key-msg" id="buddyKeyMsg"></p>
+  </div>
+  <div id="buddy-messages">
+    <div class="buddy-message">Buddy: Hi! 👋 How can I help you with Future Pharma?</div>
+  </div>
+  <div class="buddy-input">
+    <input type="text" id="buddy-input" placeholder="Type your question...">
+    <button type="button" id="buddySend" onclick="sendBuddyMessage()">Send</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
