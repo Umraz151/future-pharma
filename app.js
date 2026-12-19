@@ -24,6 +24,27 @@
   });
 })();
 
+/* ---------------- home search: filter the medicines and scroll to them ---------------- */
+(function () {
+  var input = document.getElementById('homeSearch');
+  var btn = document.getElementById('homeSearchBtn');
+  if (!input || !btn) return;
+
+  function run() {
+    document.getElementById('medicineSearch').value = input.value;
+    searchMedicines();
+    document.getElementById('medicines').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      run();
+    }
+  });
+})();
+
 /* ---------------- nav highlight while scrolling ---------------- */
 (function () {
   var links = [].slice.call(document.querySelectorAll('#nav a'));
@@ -386,8 +407,7 @@ async function askGemini(question, key) {
   }
 
   /* model names change over time, so try a few and then ask Google what exists */
-  const preferred = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-3.8-flash'];
-  const retryable = [404, 429, 500, 502, 503, 504];
+  const preferred = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
   let lastError = null;
 
   for (const model of preferred) {
@@ -396,7 +416,7 @@ async function askGemini(question, key) {
       if (text) return text;
     } catch (err) {
       lastError = err;
-      if (retryable.indexOf(err.status) !== -1) continue;
+      if (err.status === 404) continue;
       throw err;
     }
   }
@@ -405,10 +425,8 @@ async function askGemini(question, key) {
   const list = await listResponse.json().catch(function () { return null; });
   const models = ((list && list.models) || [])
     .filter(function (m) {
-      const name = String(m.name || '');
       return (m.supportedGenerationMethods || []).indexOf('generateContent') !== -1 &&
-        name.indexOf('gemini') !== -1 && name.indexOf('flash') !== -1 &&
-        name.indexOf('image') === -1 && name.indexOf('tts') === -1;
+        String(m.name || '').indexOf('gemini') !== -1;
     })
     .map(function (m) { return String(m.name).replace('models/', ''); });
 
@@ -418,7 +436,7 @@ async function askGemini(question, key) {
       if (text) return text;
     } catch (err) {
       lastError = err;
-      if (retryable.indexOf(err.status) !== -1) continue;
+      if (err.status === 404) continue;
       throw err;
     }
   }
@@ -468,7 +486,7 @@ async function sendBuddyMessage() {
       reply = data.reply;
     }
 
-    loadingMessage.textContent = 'Buddy: ' + reply;
+    loadingMessage.textContent = 'Buddy: ' + plainBuddyText(reply);
   } catch (error) {
     const usedOwnKey = !!getBuddyKey();
     if (usedOwnKey && (error.status === 400 || error.status === 401 || error.status === 403)) {
@@ -495,6 +513,18 @@ document.getElementById('buddy-input').addEventListener('keydown', function (e) 
     sendBuddyMessage();
   }
 });
+
+/* strip the markdown that AI replies often contain, so he sees plain text */
+function plainBuddyText(text) {
+  return String(text || '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
 /* ---------------- service worker (new: makes it installable) ---------------- */
 if ('serviceWorker' in navigator) {
