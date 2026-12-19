@@ -1,5 +1,5 @@
 /* Future Pharma service worker: caches the app so it opens offline once installed. */
-const CACHE = 'future-pharma-v1';
+const CACHE = 'future-pharma-v3';
 const SHELL = [
   './',
   'index.html',
