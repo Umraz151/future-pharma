@@ -37,6 +37,8 @@ nav a.active{color:#087f8c;border-bottom-color:#087f8c}
 /* phone menu (new: the original had no menu on phones at all) */
 .menu-btn{
   display:none;
+  position:relative;
+  z-index:101;
   width:44px;height:44px;
   background:#fff;border:0;border-radius:10px;
   cursor:pointer;
@@ -74,6 +76,9 @@ body.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45
   }
   nav a.active{background:#e7f4f6}
 }
+
+/* keep a jumped-to section clear of the sticky header (phone menu links) */
+section[id]{scroll-margin-top:70px}
 
 /* ---------- hero ---------- */
 .hero{
